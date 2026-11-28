@@ -4363,6 +4363,8 @@ To streamline debugging in complex component hierarchies, `EventExecutor` captur
 - **`Context`**: The triggering element's tag name (e.g. `<BUTTON>`, `<FORM>`) and the event type (e.g. `'click'`, `'submit'`).
 - **`Component Context`**: The originating component instance and source location if diagnostic logging is enabled.
 
+In a production build, `Statement` names the action a handler calls when the handler is a single call to a declared action (for example `plainBoom`). Inline expressions that are not an action call fall back to `handler #N`, where `N` is the handler's index in the component's compiled program.
+
 This typically happens for a few common reasons:
 
 - **Undefined Method or Property Reference**: Calling a method or accessing a property that does not exist on the component instance or active state.
